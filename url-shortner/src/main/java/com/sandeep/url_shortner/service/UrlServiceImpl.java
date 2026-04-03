@@ -44,9 +44,14 @@ public class UrlServiceImpl implements UrlService{
     private String encodeUrl(String originalUrl) {
         String encodedurl="";
         LocalDateTime time=LocalDateTime.now();
-        encodedurl= Hashing.murmur3_32_fixed()
-                    .hashString(originalUrl.concat(time.toString()), StandardCharsets.UTF_8)
+        // encodedurl= Hashing.murmur3_32_fixed()
+        //             .hashString(originalUrl.concat(time.toString()), StandardCharsets.UTF_8)
+        //         .toString();
+
+        encodedurl=Hashing.murmur3_128()
+                .hashString(encodedurl, StandardCharsets.UTF_8)
                 .toString();
+
         return encodedurl;
     }
 
