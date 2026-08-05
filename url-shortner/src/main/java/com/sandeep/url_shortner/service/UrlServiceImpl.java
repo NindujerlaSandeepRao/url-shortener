@@ -49,7 +49,7 @@ public class UrlServiceImpl implements UrlService{
         //         .toString();
 
         encodedurl=Hashing.murmur3_128()
-                .hashString(encodedurl, StandardCharsets.UTF_8)
+                .hashString(orginalUrl.concat(time.toString()), StandardCharsets.UTF_8)
                 .toString();
 
         return encodedurl;
