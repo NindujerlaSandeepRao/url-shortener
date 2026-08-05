@@ -35,7 +35,7 @@ public class UrlShorteningController {
         UrlErrorResponseDto urlErrorResponseDto=new UrlErrorResponseDto();
         urlErrorResponseDto.setStatus("404");
         urlErrorResponseDto.setError("There was an error processing your request. Please try again");
-        return new ResponseEntity<UrlErrorResponseDto>(urlErrorResponseDto,HttpStatus.OK);
+        return new ResponseEntity<UrlErrorResponseDto>(urlErrorResponseDto,HttpStatus.NOT_FOUND);
     }
 
     @GetMapping("/{shortLink}")
@@ -44,14 +44,14 @@ public class UrlShorteningController {
             UrlErrorResponseDto urlErrorResponseDto=new UrlErrorResponseDto();
             urlErrorResponseDto.setError("Invalid Url");
             urlErrorResponseDto.setStatus("400");
-            return new ResponseEntity<UrlErrorResponseDto>(urlErrorResponseDto,HttpStatus.OK);
+            return new ResponseEntity<UrlErrorResponseDto>(urlErrorResponseDto,HttpStatus.BAD_REQUEST);
         }
         Url urlToRet= urlService.getEncodedUrl(shortLink);
         if(urlToRet==null){
             UrlErrorResponseDto urlErrorResponseDto=new UrlErrorResponseDto();
             urlErrorResponseDto.setError("URL does not exist or it might have expired");
             urlErrorResponseDto.setStatus("400");
-            return new ResponseEntity<UrlErrorResponseDto>(urlErrorResponseDto,HttpStatus.OK);
+            return new ResponseEntity<UrlErrorResponseDto>(urlErrorResponseDto,HttpStatus.BAD_REQUEST);
 
         }
         if(urlToRet.getExpirationTime().isBefore(LocalDateTime.now())){
@@ -59,7 +59,7 @@ public class UrlShorteningController {
             UrlErrorResponseDto urlErrorResponseDto=new UrlErrorResponseDto();
             urlErrorResponseDto.setError("URL Expired. Please try generating a new one");
             urlErrorResponseDto.setStatus("400");
-            return new ResponseEntity<UrlErrorResponseDto>(urlErrorResponseDto,HttpStatus.OK);
+            return new ResponseEntity<UrlErrorResponseDto>(urlErrorResponseDto,HttpStatus.BAD_REQUEST);
 
         }
         response.sendRedirect(urlToRet.getOriginalUrl());
